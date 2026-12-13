@@ -1,0 +1,21 @@
+name: doyanbelajar_shorts_production
+title: Doyanbelajar Shorts Production
+description: Produce a Doyanbelajar vertical Shorts video or a landscape long-form video from storyboard to verified MP4 and thumbnail using real moving footage and the locked Gemini dubbing voice.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: retired
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: The merged youtube_shorts_production skill is the only active YouTube Shorts production skill and no later build cites doyanbelajar_shorts_production.
+    window_days: 14
+  needs_review: false
+  evidence_handles:
+  - b4211af8
+  - 1ff44ffd
+  - 01a267f5
+  rationale: 'Retirement half of the consolidation: the merged youtube_shorts_production skill carries this skill''s method for all three channels, so this separate copy is superseded.'
+  review_after: 2026-12-26T06:38:00.715532+00:00
+  reviewed_at: 2026-12-12T06:38:00.715532+00:00
+  run_id: sirun_f926cdc772d040ae9b7de1adc9764072
