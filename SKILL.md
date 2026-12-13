@@ -24,11 +24,13 @@
 
 - Write the narration in everyday conversational Indonesian that is warm and friendly like people talking, keep the facts accurate, and apply this language rule to YouTube only.
 
-- Dub every video with Google Gemini TTS (order of lugas 12 Dec 2026): model gemini-2.5-flash-preview-tts via generativelanguage.googleapis.com :generateContent with responseModalities AUDIO, credentials through connector custom.google-gemini-doyanbelajar-2, following the pattern of ~/workspace/doyanbelajar/kurma-video/gemini_tts.py, with NO temperature parameter. Voices: Achird for DoyanBelajar, Puck for Paloetive, Fenrir for BlockTruth. For DoyanBelajar, prepend the style text in ~/workspace/doyanbelajar/gemini-sample/style.txt verbatim before the narration text. Never use the gemini-3.8-flash-tts model for dubbing: it reads the style prompt aloud (tested 12 Dec 2026).
+- Dub DoyanBelajar with Google Gemini TTS (order of lugas 12 Dec 2026): model gemini-2.5-flash-preview-tts via generativelanguage.googleapis.com :generateContent with responseModalities AUDIO, following the pattern of ~/workspace/doyanbelajar/kurma-video/gemini_tts.py, with NO temperature parameter. Voice: **Achird for DoyanBelajar**. (Channel scope note: BlockTruth uses Gemini Fenrir; Paloetive left Gemini on 13 Dec 2026 and uses Considerate Bell — Puck is dormant, do not use it for Paloetive.) Prepend the style text in ~/workspace/doyanbelajar/gemini-sample/style.txt verbatim before the narration text. Never use the gemini-3.8-flash-tts model for dubbing: it reads the style prompt aloud (tested 12 Dec 2026).
+- Draw keys from the full pool of 15 Gemini connectors in three families (custom.google-gemini-{doyanbelajar,blocktruth,paloetive}-1..-5) with quota separate per family; prove the pool by probing the connectors, never by listing folders. On HTTP 429 rotate key, then family, with brief pauses (quota recovers in short windows); report the queue blocked only when all 15 keys are exhausted.
+- Screen every take for tone before stitching (lugas correction 13 Dec 2026): compare each take against the approved reference samples in ~/workspace/doyanbelajar/voice-samples-13des/ — reject and re-dub any take whose speaking rate drifts more than ±8% or whose median F0 drifts more than ±15% from the reference, even when its words and tempo pass. Voice samples sent to lugas are always mp4 video, never audio only. Already-aired videos are not re-dubbed; the filter applies to unaired/scheduled packages.
 
 - Dub at one uniform speed near 150 words per minute across the whole script, with the tempo coming from the Gemini narration itself (script word count and punctuation), keep pauses natural at commas and periods, and use no atempo or time stretch anywhere in the chain.
 
-- Do not use Considerate Bell, ElevenLabs, Helio, Ardi or any other retired voice (Considerate Bell was the standard 7-12 Dec 2026 and is retired by the 12 Dec 2026 order), and re-dub an older voice build before it airs.
+- For DoyanBelajar, do not use ElevenLabs, Helio, Ardi or Considerate Bell (Considerate Bell was the standard 7–12 Dec 2026 and is retired for this channel by the 12 Dec 2026 order — it remains Paloetive's active voice, which is a different channel's rule), and re-dub an older voice build before it airs.
 
 - Make the dubbing plan from scratch for each script and verify every fact against a live source.
 
@@ -76,7 +78,14 @@
 
 - Check the previous slot Short after a new Short uploads and delete it at once when it has fewer than 20 views, and never delete a long form video under this rule.
 
-- Verify the finished published artifact against its production checklist before you report it done, and confirm the voice is the channel's Gemini voice (Achird for DoyanBelajar, Puck for Paloetive, Fenrir for BlockTruth).
+- Verify the finished published artifact against its production checklist before you report it done, and confirm the voice is Achird.
+
+## House adaptation — how lugas works
+
+- The canonical rules live in `~/workspace/doyanbelajar/PRODUCTION_RULES.md` (⭐ STANDAR AKTIF block) and `~/workspace/doyanbelajar/GEMINI_TTS_RULES.md`; they win over this skill on any conflict, and production rules are PATEN — they change only on lugas's own order, after asking him whether he really wants the change.
+- Storyboards follow the Chip Jensen standard in `~/workspace/paloetive/STORYBOARD_STANDARD.md` (production-contract header; 5 columns: time, narration, visual, source + licence, SFX).
+- Work one task at a time: (1) video finished, (2) parent verifies the whole final file (own Whisper transcript + PARENT_VERIFY.md), (3) thumbnail, (4) schedule. A marginal gate exception (narration whole + subject gate PASS + only a measurement-artefact sub-check failing, e.g. bucket 1.38–1.45x or tempo off by ≤0.07 w/s after alternate takes are exhausted) is decided by the agent — air it and report the result; hard defects are held absolutely.
+- Report briefly in casual Indonesian; note the skills used in the package BUILD_NOTE.
 
 ## Available connectors
 
